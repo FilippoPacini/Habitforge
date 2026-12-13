@@ -1,0 +1,102 @@
+/* Estratto da habitforge/css/style.css (righe 1277-1375).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* --- La cornice verde di titoli, schede e note -----------------------------------
+   Tre lati: alto, sinistra, basso. A destra niente, cosi il blocco resta
+   aperto da quel lato. Nessuna sfumatura dietro.
+
+   L'accensione e' solo CSS: le animazioni partono da sole a ogni render,
+   anche sulle schede che il modale crea mentre navighi fra i sottoblocchi.
+   ::before e' il montante sinistro e si apre dal centro verso l'alto e verso
+   il basso insieme; ::after porta i due filamenti orizzontali e li fa correre
+   da sinistra a destra appena il montante ha finito.
+
+   edge-flash non ha forwards di proposito: un'animazione che riempie in avanti
+   batterebbe la regola :hover e il bordo non si accenderebbe piu' al passaggio. */
+
+.block::before,
+.block::after,
+.note::before,
+.note::after,
+.chat::before,
+.chat::after,
+.abitudine::before,
+.abitudine::after,
+.diary__heading::before,
+.diary__heading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.block::before,
+.note::before,
+.chat::before,
+.abitudine::before,
+.diary__heading::before {
+  border-left: 1px solid var(--line-strong);
+  transform: scaleY(0); /* origine al centro: si apre in alto e in basso */
+  animation:
+    edge-rise 240ms ease-out forwards,
+    edge-flash 900ms ease-out;
+}
+
+.block::after,
+.note::after,
+.chat::after,
+.abitudine::after,
+.diary__heading::after {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation:
+    edge-run 420ms 200ms ease-out forwards,
+    edge-flash 900ms 200ms ease-out;
+}
+
+@keyframes edge-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes edge-run {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes edge-flash {
+  0% {
+    border-color: var(--bagliore);
+  }
+  35% {
+    border-color: var(--menta);
+  }
+  100% {
+    border-color: var(--line-strong);
+  }
+}
+
+.note__date {
+  margin: 0 0 var(--space-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.note__text {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--cenere);
+}
+

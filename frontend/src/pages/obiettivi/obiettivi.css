@@ -1,0 +1,690 @@
+/* Estratto da habitforge/css/style.css (righe 2821-3466).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   PAGINA OBIETTIVI — le due colonne, le card rosse e d'oro, il popup
+   del (+) (js/obiettivi.js)
+
+   Rosso e oro sono le due sole eccezioni di colore del progetto, e
+   cambiano il COLORE, non il design: contenitori aperti a destra,
+   hairline in alto e a sinistra, la sfumatura forte a sinistra che si
+   spegne a destra, niente angoli tondi né ombre, hover solo sul colore.
+   =========================================================== */
+
+/* sull'asse della testata, come Diario e Abitudini (vince sul gutter di .shell) */
+.obiettivi {
+  padding-inline: var(--inset);
+  padding-bottom: var(--space-10);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-9);
+  align-items: start;
+}
+
+/* il (+) sta all'angolo alto destro di «In corso», a cavallo fra le due
+   colonne: il suo centro cade sullo spigolo del titolo */
+.board__head {
+  position: relative;
+}
+.board__plus {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  background: var(--bg); /* le righe del titolo non gli passano dentro */
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.board__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board__empty {
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+/* --- la card ------------------------------------------------------------- */
+
+.goal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--space-8);
+  padding: var(--space-6);
+  border: 0;
+  font-family: var(--body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.goal__nome {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.goal__nota {
+  max-width: 60ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.goal__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.goal__bar {
+  flex: 1 1 auto;
+  height: 3px;
+  background: var(--rosso-traccia);
+}
+.goal__fill {
+  display: block;
+  height: 100%; /* la larghezza la mette il JS: è la percentuale */
+  background: var(--rosso-acceso);
+}
+.goal__pc {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.goal__data {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* rossa: in corso */
+.goal--rosso {
+  border-top: 1px solid var(--rosso-linea);
+  border-left: 1px solid var(--rosso-linea);
+  background: var(--rosso-sfumatura);
+  color: var(--text);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.goal--rosso:hover {
+  border-color: var(--rosso-acceso);
+}
+.goal--rosso .goal__nota {
+  color: var(--text-muted);
+}
+.goal--rosso .goal__pc {
+  color: var(--cenere);
+}
+
+/* d'oro: completata. Scritta nera, filo nero in alto e a sinistra, e il
+   luccichio della casella d'oro di Abitudini (.gold-face / .gold-star,
+   stesse keyframes, ogni 5 s) */
+.goal--oro {
+  border-top: 1px solid var(--oro-bordo);
+  border-left: 1px solid var(--oro-bordo);
+  background: var(--oro-gradiente);
+  color: var(--oro-testo);
+  animation: gold-pulse 5s ease-in-out infinite;
+}
+.goal--oro .gold-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.goal--oro .gold-face::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 224, 0.7) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: gold-shine 5s ease-in-out infinite;
+}
+/* la stellina sull'angolo alto destro, a misura di card e non di casella */
+.goal--oro .gold-star {
+  position: absolute;
+  top: calc(var(--space-6) / -2);
+  right: var(--space-4);
+  display: block;
+  width: var(--space-6);
+  height: var(--space-6);
+  background: var(--oro-luce);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  transform: scale(0);
+  pointer-events: none;
+  animation: gold-star 5s ease-out infinite;
+}
+/* il testo sopra il riflesso */
+.goal--oro .goal__nome,
+.goal--oro .goal__nota,
+.goal--oro .goal__data {
+  position: relative;
+  color: var(--oro-testo);
+}
+
+/* --- il popup del (+): il modale con la sfumatura rossa --------------------- */
+
+.modal--rosso .modal__panel {
+  background: var(--rosso-sfumatura), var(--bg);
+  border-top-color: var(--rosso-linea);
+  border-left-color: var(--rosso-linea);
+}
+.modal--rosso .modal__head {
+  border-bottom-color: var(--rosso-traccia);
+}
+/* i campi dentro al rosso: fondo scuro, hairline rosse */
+.modal--rosso .campo__input,
+.modal--rosso .campo__select {
+  border-color: var(--rosso-linea);
+  background: rgba(5, 18, 12, 0.55);
+}
+.modal--rosso .campo__input:hover,
+.modal--rosso .campo__select:hover,
+.modal--rosso .campo__input[aria-invalid="true"] {
+  border-color: var(--rosso-acceso);
+}
+.modal--rosso .campo__errore::before {
+  color: var(--rosso-acceso);
+}
+.modal--rosso .btn--ghost {
+  border-color: var(--rosso-linea);
+}
+.modal--rosso .btn--ghost:hover {
+  border-color: var(--rosso-acceso);
+}
+
+.campo__facoltativo {
+  letter-spacing: 0.1em;
+  text-transform: none;
+  font-weight: 500;
+}
+.campo__legend {
+  margin-bottom: var(--space-2);
+}
+.campo__input--testo {
+  min-height: calc(var(--space-8) * 2);
+  padding-block: var(--space-3);
+  font-family: var(--body);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* le righe dei sotto-obiettivi: nome, quante volte, × */
+.sotto-righe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sotto-riga {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+}
+.sotto-riga__nome {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sotto-riga__volte {
+  flex: 0 0 auto;
+  width: 11ch;
+}
+.sotto-riga__tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.sotto-riga__abitudine {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+.sotto-riga__togli,
+.sotto-aggiungi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--body);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.sotto-riga__togli {
+  flex: 0 0 auto;
+  width: var(--space-8);
+  font-size: 20px;
+}
+.sotto-aggiungi {
+  align-self: flex-start;
+  padding: 0;
+  font-size: 14px;
+}
+.sotto-riga__togli:hover,
+.sotto-aggiungi:hover {
+  color: var(--text);
+}
+
+/* «Collega un'abitudine»: in fondo, largo, come nello schizzo */
+.collega {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.collega__trigger,
+.collega__ok {
+  justify-content: center;
+  background: none;
+  font-family: var(--body);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.collega__trigger[aria-expanded="true"] {
+  color: var(--text);
+}
+.collega__box {
+  display: flex;
+  gap: var(--space-3);
+}
+.collega__box[hidden] {
+  display: none;
+}
+.collega__box .campo__field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.collega__ok {
+  min-height: var(--space-8);
+  padding-inline: var(--space-6);
+}
+
+/* --- reduced motion e larghezze -------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .goal--oro,
+  .goal--oro .gold-face::after,
+  .goal--oro .gold-star {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* width: auto, se no il 100% di .shell più i margini esce dallo schermo */
+  .obiettivi {
+    width: auto;
+    margin-inline: var(--edge-sm);
+    padding-inline: var(--inset-sm);
+  }
+  /* una colonna sola, «In corso» prima */
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  /* il (+) non può uscire dallo schermo: rientra nell'angolo */
+  .board__plus {
+    transform: translate(0, -50%);
+  }
+}
+
+/* ===========================================================
+   OBIETTIVI — il popup del tocco su un obiettivo e «Avanza»
+   (#obiettivo-dettaglio, js/obiettivi.js)
+
+   Rosso se l'obiettivo è in corso (.modal--rosso, la stessa del popup del
+   (+)), oro se è completato (.modal--oro). L'albero dei sotto-obiettivi è
+   ricorsivo come i dati: gli obiettivi annidati sono rami rientrati, con
+   una hairline a sinistra e niente a destra.
+   =========================================================== */
+
+.dettaglio__panel {
+  width: min(680px, 100%);
+  height: auto; /* alto quanto il contenuto, fino al bordo: poi scorre l'albero */
+}
+
+/* I popup alti quanto il contenuto (questo e quelli con un form,
+   .modal__panel--form) non devono uscire dallo schermo. max-height: 100%
+   qui non basta: dentro la griglia di .modal l'altezza è quella del
+   contenuto, e il 100% non limita niente. Si conta sulla finestra, meno il
+   padding di .modal; poi scorre .modal__body. */
+.dettaglio__panel,
+.modal__panel--form {
+  max-height: calc(100vh - var(--space-6) * 2);
+}
+
+.dettaglio__nota {
+  margin: var(--space-2) 0 0;
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.dettaglio__pc {
+  margin: var(--space-3) 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cenere);
+}
+
+.dettaglio__body {
+  padding-bottom: var(--space-6);
+}
+
+/* «Avanza»: fermo in fondo al popup, fuori dalla parte che scorre */
+.dettaglio__foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-7) var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.avanza__riga {
+  position: relative; /* ci si appoggia il menù */
+}
+.avanza__trigger,
+.avanza__ok {
+  justify-content: center;
+  min-width: 12ch;
+  background: none;
+  font-family: var(--body);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.avanza__trigger[aria-expanded="true"] {
+  color: var(--text);
+}
+.avanza__trigger:disabled {
+  cursor: default;
+  color: var(--text-faint);
+  border-color: var(--line);
+}
+.avanza__ok {
+  min-height: var(--space-8);
+  padding-inline: var(--space-6);
+}
+
+/* il menù è .addnote__menu del Diario, che qui si apre verso l'alto */
+.avanza__menu {
+  top: auto;
+  bottom: calc(100% + var(--space-2));
+  width: min(320px, 100%);
+}
+
+.avanza__campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.avanza__campo[hidden] {
+  display: none;
+}
+.avanza__controlli {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.avanza__numero {
+  width: 12ch;
+}
+.avanza__select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.avanza__esito {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cenere);
+}
+.avanza__esito:empty {
+  display: none;
+}
+
+/* --- l'albero dei sotto-obiettivi ---------------------------------------- */
+
+.subgoals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subgoal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* tre colonne: il radio (o il suo posto vuoto), il nome, fatti / target.
+   La barretta sta sotto, dal nome in poi: i nomi restano allineati anche
+   dove il radio non c'è. */
+.subgoal__row {
+  display: grid;
+  grid-template-columns: var(--space-6) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--space-8);
+}
+.subgoal__row--scelta {
+  cursor: pointer;
+}
+.subgoal__radio {
+  grid-column: 1;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--rosso-acceso);
+  cursor: pointer;
+}
+.subgoal__nome {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--cenere);
+  transition: color 160ms ease;
+}
+.subgoal__row--scelta:hover .subgoal__nome,
+.subgoal__radio:checked + .subgoal__nome {
+  color: var(--text);
+}
+.subgoal__conto {
+  grid-column: 3;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cenere);
+}
+.subgoal__bar {
+  grid-column: 2 / -1;
+  height: 3px;
+  background: var(--rosso-traccia);
+}
+.subgoal__bar-fill {
+  display: block;
+  height: 100%; /* la larghezza la mette il JS */
+  background: var(--rosso-acceso);
+}
+
+.subgoal__abitudini {
+  margin: 0;
+  padding-left: calc(var(--space-6) + var(--space-3));
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* un obiettivo annidato: rientrato, appeso a una hairline a sinistra */
+.subgoal__ramo {
+  margin: var(--space-2) 0 0 calc(var(--space-6) + var(--space-3));
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--rosso-linea);
+}
+.subgoal__obiettivo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.subgoal__obiettivo-pc {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--cenere);
+}
+
+/* --- il popup d'oro: obiettivo completato, scritta nera ------------------ */
+
+.modal--oro .modal__panel {
+  background: var(--oro-gradiente);
+  border-top-color: var(--oro-bordo);
+  border-left-color: var(--oro-bordo);
+  color: var(--oro-testo);
+}
+.modal--oro .modal__panel :where(
+    .modal__title,
+    .modal__close,
+    .modal__label,
+    .dettaglio__nota,
+    .dettaglio__pc,
+    .subgoal__nome,
+    .subgoal__conto,
+    .subgoal__abitudini,
+    .subgoal__obiettivo,
+    .subgoal__obiettivo-pc,
+    .avanza__esito
+  ) {
+  color: var(--oro-testo);
+}
+.modal--oro .modal__head,
+.modal--oro .dettaglio__foot {
+  border-color: rgba(0, 0, 0, 0.22);
+}
+.modal--oro .subgoal__bar {
+  background: rgba(0, 0, 0, 0.16);
+}
+.modal--oro .subgoal__bar-fill {
+  background: var(--oro-testo);
+}
+.modal--oro .subgoal__ramo {
+  border-left-color: rgba(0, 0, 0, 0.4);
+}
+.modal--oro .avanza__trigger:disabled {
+  color: var(--oro-testo);
+  border-color: rgba(0, 0, 0, 0.35);
+  opacity: 0.55;
+}
+
+/* la card che è appena passata fra i completati: il rimbalzo della casella
+   d'oro (gold-pop), poi il luccichio di sempre */
+.goal--nuovo {
+  animation:
+    gold-pop 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    gold-pulse 5s ease-in-out 620ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal--nuovo {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .dettaglio__panel {
+    height: auto;
+  }
+  /* qui .modal ha 16px di padding invece di 24 */
+  .dettaglio__panel,
+  .modal__panel--form {
+    max-height: calc(100vh - var(--space-4) * 2);
+  }
+  .dettaglio__foot {
+    padding-inline: var(--space-6);
+  }
+  .subgoal__ramo {
+    margin-left: var(--space-3);
+    padding-left: var(--space-3);
+  }
+}
+
+
+/* ==========================================================================
+   Aggiunte della versione React (non nell'originale)
+   ========================================================================== */
+
+/* la riga di un sotto-obiettivo con la × per toglierlo */
+.subgoal__linea {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.subgoal__linea > .subgoal__row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.subgoal__togli,
+.dettaglio__elimina {
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--body);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.subgoal__togli {
+  flex: 0 0 auto;
+  width: var(--space-8);
+  min-height: var(--space-8);
+  font-size: 20px;
+}
+.dettaglio__elimina {
+  align-self: flex-start;
+  padding: 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.subgoal__togli:hover,
+.dettaglio__elimina:hover {
+  color: var(--text);
+}

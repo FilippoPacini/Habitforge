@@ -1,0 +1,41 @@
+/* Estratto da habitforge/css/style.css (righe 593-603, 635-660).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* Testo che serve solo a chi legge con la voce: fuori dal flusso, ridotto a
+   1px e tagliato. Non si usa `display: none` né `visibility: hidden`, che lo
+   toglierebbero anche ai lettori di schermo. Qui tiene insieme la "F" del
+   titolo (disegnata) con "orgiati" (scritto): la parola resta una parola. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: 28px;
+  font-size: 16px;
+  text-decoration: none;
+}
+.btn--solid {
+  background: var(--smeraldo);
+  color: var(--ink);
+  font-weight: 600;
+}
+.btn--solid:hover {
+  background: var(--menta);
+}
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--cenere);
+  font-weight: 500;
+}
+.btn--ghost:hover {
+  border-color: var(--menta);
+  color: var(--text);
+}
+

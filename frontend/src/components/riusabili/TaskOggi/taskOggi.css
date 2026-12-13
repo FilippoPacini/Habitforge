@@ -1,0 +1,121 @@
+/* Estratto da habitforge/css/style.css (righe 661-778).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   «SPUNTA I TUOI TASK DI OGGI» — js/oggi.js
+   Il trigger è un .btn--ghost; il pannello è un contenitore aperto a
+   destra (hairline in alto e a sinistra, campitura verde che si spegne
+   verso destra) come .addnote__trigger, e sta IN FLUSSO: niente
+   position, quindi quando si apre spinge giù quello che c'è sotto.
+   Lo stesso componente torna in Abitudini (task 4).
+   =========================================================== */
+
+.oggi__trigger {
+  font-family: var(--body);
+  background: none;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.oggi__trigger[aria-expanded="true"] {
+  border-color: var(--menta);
+  color: var(--text);
+}
+
+/* il ✓: menta, e a tendina aperta fa un mezzo giro e si ferma dritto */
+.oggi__tick {
+  flex: 0 0 auto;
+  color: var(--menta);
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.oggi__trigger[aria-expanded="true"] .oggi__tick {
+  transform: rotate(360deg);
+}
+
+.oggi__panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(
+    135deg,
+    rgba(79, 201, 138, 0.2) 0%,
+    rgba(46, 156, 102, 0.09) 38%,
+    rgba(5, 18, 12, 0) 92%
+  );
+  text-align: left;
+}
+.oggi__panel[hidden] {
+  display: none;
+}
+
+.oggi__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.oggi__list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.oggi__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-8);
+  font-size: 15px;
+  color: var(--cenere);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.oggi__item:hover {
+  color: var(--text);
+}
+
+.oggi__check {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--smeraldo);
+  cursor: pointer;
+}
+/* spuntata: il nome resta leggibile ma passa in secondo piano */
+.oggi__check:checked + span {
+  color: var(--text-muted);
+}
+
+.oggi__count {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oggi__tick {
+    transition: none;
+  }
+  .oggi__trigger[aria-expanded="true"] .oggi__tick {
+    transform: none;
+  }
+}
+
+.hero__note {
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+/* sezione ancora da definire (il link "come funziona" punta qui) */
+.slot {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-faint);
+}
+

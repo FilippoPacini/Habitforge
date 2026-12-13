@@ -1,0 +1,68 @@
+/* Il pannello del profilo: nuovo rispetto all'app originale, costruito con
+   la stessa grammatica del menù di «+ Aggiungi una nota» (.addnote__menu):
+   superficie rialzata, hairline, ombra, z-index 20 come i menù. */
+
+.profilo {
+  position: relative;
+}
+
+.profilo__pannello {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 20;
+  width: min(360px, calc(100vw - 2 * var(--space-5)));
+  padding: var(--space-4) var(--space-2) var(--space-2);
+  background: var(--surface-raised);
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  box-shadow: 0 20px 48px rgba(3, 10, 7, 0.6);
+  text-align: left;
+}
+.profilo__pannello[hidden] {
+  display: none;
+}
+
+.profilo__occhiello {
+  margin: 0 var(--space-4) var(--space-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--occhiello);
+}
+
+.profilo__dati {
+  margin: 0 var(--space-4) var(--space-3);
+}
+.profilo__riga {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+  font-size: 13px;
+}
+.profilo__riga dt {
+  color: var(--text-faint);
+}
+.profilo__riga dd {
+  margin: 0;
+  color: var(--cenere);
+  overflow-wrap: anywhere;
+}
+
+.profilo__azioni {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+
+.profilo__esito {
+  margin: 0 var(--space-4);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.profilo__esito:empty {
+  display: none;
+}

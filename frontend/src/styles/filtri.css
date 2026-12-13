@@ -1,0 +1,113 @@
+/* Estratto da habitforge/css/style.css (righe 1167-1276).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* --- I due filtri delle note casuali -------------------------------------
+   Sotto l'<h2>, sullo stesso asse. Sono due <select> nativi: la tendina
+   aperta la disegna il browser (scura, grazie a color-scheme: dark), tutto
+   il resto è nostro.
+
+   La forma la prendono da .addnote__trigger, che è l'altro comando della
+   pagina: hairline in alto e a sinistra, niente a destra, campitura verde
+   che si spegne. L'etichetta sopra è il blocco occhiello di sempre. */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-7);
+  margin: 0 0 var(--space-6);
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* il campo: il <select> più la freccetta, che gli sta sopra a destra */
+.filter__field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.filter__select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--space-8);
+  min-width: 15ch;
+  padding: 0 var(--space-9) 0 var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(
+    to right,
+    rgba(79, 201, 138, 0.16) 0%,
+    rgba(46, 156, 102, 0.07) 46%,
+    rgba(5, 18, 12, 0) 100%
+  );
+  color: var(--cenere);
+  font-family: var(--body);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.filter__select:hover {
+  border-color: var(--menta);
+  color: var(--text);
+}
+/* la tendina aperta è roba del browser: si possono dare solo i due colori */
+.filter__select option {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.filter__chev {
+  position: absolute;
+  right: var(--space-4);
+  color: var(--text-faint);
+  pointer-events: none; /* il click deve arrivare al select, non alla freccia */
+  transition: color 160ms ease;
+}
+.filter__field:hover .filter__chev {
+  color: var(--menta);
+}
+
+/* nessuna nota nel periodo scelto */
+.notes__empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  position: relative;
+  padding: var(--space-6);
+}
+/* le note casuali si accendono al passaggio come i blocchi note: stessa
+   regola di .block:hover, solo colore e niente transizione (i blocchi non
+   l'hanno). Limitata a #note-casuali: le note dentro al modale restano ferme. */
+#note-casuali .note:hover::before,
+#note-casuali .note:hover::after {
+  border-color: var(--menta);
+}
+

@@ -1,0 +1,285 @@
+/* Estratto da habitforge/css/style.css (righe 213-494).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   LA TESTATA
+   Due campiture di verde con l'angolo netto (in alto a sinistra
+   e in alto a destra) che si spengono verso il centro e verso il
+   basso: la maschera verticale le porta a zero sul bordo basso
+   della fascia, così non c'è nessun confine da vedere.
+   =========================================================== */
+
+/* LA TESTATA RESTA IN CIMA.
+   position: sticky, così i quattro link alle pagine sono sempre a portata
+   mentre si scorre. Il contenuto le passa sotto, non attraverso: serve un
+   fondo opaco, ed è lo stesso ragionamento (e lo stesso --bg) della vecchia
+   colonna dei link sotto il profilo.
+
+   L'opaco però non arriva al bordo basso, altrimenti nasce la riga di
+   confine che .band__glow esiste per evitare: si spegne a zero negli ultimi
+   pixel, dove la testata è già vuota. Il testo che le scorre sotto svanisce
+   lì dentro invece di sparire contro uno spigolo.
+
+   z-index 40: sopra il menù di "+ Aggiungi una nota" (20) e sopra l'ancora
+   (30), sotto il modale (50). */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.band--home {
+  min-height: var(--band-home);
+  /* in home il blocco del logo sale di --hero-lift (39px) e passa sotto la
+     testata: la dissolvenza è più lunga, così quei pixel non li copre */
+  background: linear-gradient(to bottom, var(--bg) calc(100% - 56px), rgba(5, 18, 12, 0) 100%);
+}
+/* nelle quattro pagine interne la testata non è una fascia a tutta pagina ma
+   una striscia larga quanto la colonna: angolo in alto netto e verde che si
+   spegne verso il basso fino a zero, così la testata sfuma nel corpo.
+   (position: relative arriva già da .band)
+
+   Niente border: una riga chiusa staccherebbe la testata dal corpo, che è
+   proprio quello che la sfumatura deve evitare.
+   Niente overflow: hidden: taglierebbe il pannello del menù <details>, che
+   scende sotto la testata. Il verde resta comunque dentro, perché a ritagliarlo
+   è .band__glow, che ha overflow: hidden ed è inset: 0 su questa striscia. */
+/* min-height e non height: se la riga dei link va a capo (finestre strette)
+   la testata cresce invece di tagliarla. A riposo resta --band-page.
+
+   La dissolvenza del fondo è contata in pixel dal bordo basso, non in
+   percentuale: così resta dov'è anche se la testata cresce. I 44px di
+   padding-bottom tengono il contenuto fuori da quei 34px, sempre. */
+.band--page {
+  max-width: var(--shell); /* 1240px: stessa colonna del resto del sito */
+  min-height: var(--band-page);
+  margin: 40px auto 0;
+  padding-bottom: var(--space-8);
+  background: linear-gradient(to bottom, var(--bg) calc(100% - 34px), rgba(5, 18, 12, 0) 100%);
+}
+
+.band__glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden; /* tiene gli angoli netti */
+  pointer-events: none;
+}
+
+.band__glow::before,
+.band__glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.48) 64%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.48) 64%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* blocco sinistro: angolo netto in alto a sinistra */
+.band__glow::before {
+  left: 0;
+  width: min(600px, 42%);
+  background:
+    linear-gradient(
+      to right,
+      rgba(23, 100, 70, 0.66) 0%,
+      rgba(23, 100, 70, 0.38) 44%,
+      rgba(23, 100, 70, 0.1) 74%,
+      rgba(5, 18, 12, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 78% 108% at 16% 2%,
+      rgba(79, 201, 138, 0.22) 0%,
+      rgba(46, 156, 102, 0.08) 46%,
+      rgba(5, 18, 12, 0) 76%
+    );
+}
+
+/* blocco destro: angolo netto in alto a destra */
+.band__glow::after {
+  right: 0;
+  width: min(460px, 32%);
+  background:
+    linear-gradient(
+      to left,
+      rgba(23, 100, 70, 0.6) 0%,
+      rgba(23, 100, 70, 0.34) 44%,
+      rgba(23, 100, 70, 0.09) 74%,
+      rgba(5, 18, 12, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 74% 104% at 86% 2%,
+      rgba(79, 201, 138, 0.18) 0%,
+      rgba(46, 156, 102, 0.07) 46%,
+      rgba(5, 18, 12, 0) 76%
+    );
+}
+
+/* in home la testata convive con l'alone del logo: campiture più strette
+   e più tenui, altrimenti il verde diventa una fascia unica */
+.band--home .band__glow::before {
+  width: min(440px, 30%);
+  opacity: 0.7;
+}
+.band--home .band__glow::after {
+  width: min(380px, 26%);
+  opacity: 0.7;
+}
+
+/* nel riquadro delle quattro pagine i gradienti e la maschera non cambiano:
+   cambia solo la larghezza delle due campiture, che lascia nero il centro */
+.band--page .band__glow::before {
+  width: 44%;
+}
+.band--page .band__glow::after {
+  width: 38%;
+}
+
+.band__inner {
+  position: relative; /* sopra la sfumatura */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 32px;
+  padding-block: 30px;
+}
+
+/* dentro al riquadro il contenuto non ha la colonna .shell: il titolo parte a
+   30px dal bordo alto e sotto restano ~70px vuoti, dove la sfumatura si spegne */
+.band--page .band__inner {
+  max-width: none;
+  padding: 30px 44px 0;
+  align-items: flex-end;
+}
+
+/* --- titolo di pagina, in alto a sinistra --- */
+.pagehead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.pagehead__brand {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--occhiello);
+  text-decoration: none;
+}
+.pagehead__brand:hover {
+  color: var(--menta);
+}
+
+.pagehead__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.034em;
+  line-height: 1.04;
+  color: var(--text);
+}
+
+/* nel riquadro il titolo è fisso, non più fluido: l'altezza del riquadro è
+   fissa, quindi il titolo non deve crescere con la larghezza della finestra */
+.band--page .pagehead__title {
+  font-size: 38px;
+}
+
+/* --- gruppo di destra --- */
+.navset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-left: auto; /* va a capo tutto intero, e resta a destra */
+}
+
+.navlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.navlink:hover {
+  color: var(--cenere);
+}
+
+.iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--cenere);
+  text-decoration: none;
+  cursor: pointer;
+}
+.iconbtn:hover {
+  color: var(--text);
+}
+
+/* solo l'utente ha il cerchio; la casa resta nuda sullo sfondo */
+.iconbtn--ring {
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--menta);
+}
+.iconbtn--ring:hover {
+  border-color: var(--menta);
+}
+
+/* --- i quattro link alle pagine ------------------------------------------
+   In orizzontale dentro la testata, alla sinistra delle icone, uguali in
+   tutte e cinque le pagine. Non è una tendina e non è una card appesa al
+   profilo: sono quattro parole in riga, e ci stanno sempre.
+
+   Prima erano incolonnati sotto l'icona del profilo, fuori dal flusso, con
+   uno sfondo opaco tutto loro per non farsi attraversare dalle righe del
+   contenuto. In riga quel problema non c'è più: i link stanno dentro la
+   testata, e il fondo opaco adesso ce l'ha la testata (vedi .band).
+
+   I colori sono due: verdolino (--text-muted, lo stesso di "Come funziona?")
+   e bianco (--text) quando ci passi sopra. La pagina in cui ti trovi è
+   bianca anche da ferma, con una hairline di menta sotto. */
+
+.navpages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+}
+
+.navpage {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-8);
+  padding-inline: 2px;
+  border-bottom: 1px solid transparent; /* la riga c'è sempre: accesa solo dove sei */
+  font-size: 15px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.navpage:hover {
+  color: var(--text);
+}
+
+/* dove sei */
+.navpage[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--menta);
+}
+

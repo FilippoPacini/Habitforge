@@ -1,0 +1,386 @@
+/* Estratto da habitforge/css/style.css (righe 1619-1953).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   PAGINA COACH — il poster a sinistra, la chat col coach a destra
+   =========================================================== */
+
+.coach {
+  padding-inline: var(--inset);
+  padding-bottom: var(--space-10);
+}
+
+/* 40 e 60, e tutt'e due le colonne partono dall'alto.
+   È il 40% della colonna (--shell), non della finestra: il poster sta
+   sull'asse della testata come ogni altra cosa, e un 40vw vero da quell'asse
+   uscirebbe. */
+.coach__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  gap: var(--space-9);
+  align-items: start;
+}
+
+/* --- IL POSTER -----------------------------------------------------------
+   Viene dal mockup "Poster · logo su fondo": un'artboard di 720×1000 con
+   tutte le misure in pixel. Qui non è incollata, è rifatta in proporzione,
+   perché questa colonna cambia larghezza con la finestra.
+
+   Per questo le misure sono in cqw: 1cqw = 1% della larghezza del poster,
+   quindi a 720px di larghezza tornano esattamente i pixel del mockup
+   (84px di titolo = 11.667cqw) e a qualunque altra larghezza il poster è lo
+   stesso disegno, scalato. L'aspect-ratio tiene il rapporto 720:1000, così
+   anche le percentuali verticali sono esatte.
+
+   L'unica cosa che NON scala sono gli occhielli: a 11px fissi (§4) sotto una
+   certa larghezza diventerebbero illeggibili, quindi scendono al massimo a
+   9px e lì si fermano.
+
+   Niente sfondo pieno: il poster si appoggia a tre aloni che finiscono su
+   rgba(5,18,12,0), come il resto del progetto. Le due cornici sfalsate sono
+   aperte a destra, perché è la regola (§6). */
+
+.poster {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 720 / 1000;
+  margin: 0;
+  overflow: hidden; /* il robot è più largo della colonna interna, di proposito */
+  background-image:
+    radial-gradient(ellipse 56% 26% at 50% 14%, rgba(23, 100, 70, 0.26) 0%, rgba(5, 18, 12, 0) 71%),
+    radial-gradient(ellipse 42% 30% at 14% 62%, rgba(46, 156, 102, 0.16) 0%, rgba(5, 18, 12, 0) 73%),
+    radial-gradient(ellipse 50% 26% at 88% 86%, rgba(23, 100, 70, 0.2) 0%, rgba(5, 18, 12, 0) 72%);
+}
+
+/* due cornici sfalsate di 12px: tre lati, mai il destro */
+.poster__frame {
+  position: absolute;
+  width: 85.556%; /* 616 / 720 */
+  height: 89.6%; /* 896 / 1000 */
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.poster__frame--soft {
+  left: 7.222%; /* 52 */
+  top: 5.2%;
+}
+.poster__frame--hard {
+  left: 5.556%; /* 40 */
+  top: 4%;
+  border-color: var(--line-strong);
+  background-image: linear-gradient(
+    135deg,
+    rgba(23, 100, 70, 0.34) 0%,
+    rgba(23, 100, 70, 0.1) 32%,
+    rgba(5, 18, 12, 0) 62%
+  );
+}
+
+.poster__inner {
+  position: absolute;
+  left: 10%; /* 72 */
+  top: 7.2%; /* 72 */
+  width: 80%; /* 576 */
+  height: 85.6%; /* 856 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.poster__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+.poster__row--foot {
+  margin-top: auto; /* la riga di chiusura sta in fondo, sempre */
+  border-top: 1px solid var(--line);
+  padding-top: 1.944cqw; /* 14 */
+}
+
+/* l'occhiello del progetto, l'unico pezzo che non scala sotto i 9px */
+.poster__mark,
+.poster__kicker {
+  font-size: clamp(9px, 1.528cqw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+.poster__mark {
+  color: var(--occhiello);
+}
+.poster__kicker {
+  color: var(--text-faint);
+}
+
+/* il robot sta su una pedana prospettica: inclinato di --tilt, come nel
+   mockup (-8°). La prospettiva scala col poster, se no l'inclinazione
+   cambierebbe a ogni larghezza. */
+.poster__stage {
+  width: 100%;
+  height: 69.444cqw; /* 500 */
+  margin-top: 1.111cqw; /* 8 */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 125cqw; /* 900 */
+}
+.poster__robot {
+  width: 83.333cqw; /* 600 */
+  transform: rotateY(var(--tilt, -8deg)) rotateX(4deg);
+  transform-origin: 50% 70%;
+  transform-style: preserve-3d;
+}
+.poster__robot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* l'alone e le ombre escono dal riquadro */
+}
+
+.poster__title {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 3.333cqw 0 0; /* 24 */
+  border-top: 1px solid var(--line-strong);
+  padding-top: 2.778cqw; /* 20 */
+}
+.poster__line {
+  font-family: var(--display);
+  font-size: 11.667cqw; /* 84 */
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.poster__line--verde {
+  color: var(--smeraldo);
+}
+
+/* --- LA CHAT COL COACH ---------------------------------------------------
+   Per ora è solo la figura: i messaggi stanno nell'HTML, il campo in fondo
+   non manda niente. Quando arriverà il JavaScript l'unica cosa che cambia è
+   che .chat__log si riempie da sé.
+
+   Si allunga quanto il poster con align-self: stretch, e non il contrario:
+   l'altezza della riga la decide il poster, che ha un aspect-ratio e non si
+   deve deformare mai. Se un giorno la chat diventasse più alta di lui, la
+   riga cresce e il poster resta della sua altezza, in cima.
+
+   I messaggi stanno in fondo (justify-content: flex-end) come in una chat
+   vera: il vuoto, quando c'è, sta in alto. */
+
+.chat {
+  position: relative; /* ci si appoggia la cornice */
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+
+.chat__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.chat__name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.chat__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+/* la spia è un quadratino: nel progetto l'unica curva è il cerchio del profilo */
+.chat__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--menta);
+}
+
+.chat__log {
+  flex: 1 1 auto;
+  min-height: 0; /* senza questo il flex non lascia scorrere il log */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: var(--space-6);
+  list-style: none;
+}
+
+/* I messaggi stanno in fondo, e il vuoto in alto. Lo fa il margine
+   automatico sul primo e non justify-content: flex-end, che su un
+   contenitore che scorre taglia le prime righe e non le fa raggiungere. */
+.chat__log > .msg:first-child {
+  margin-top: auto;
+}
+
+/* Due voci, e si distinguono per posizione e colore — non per il verso della
+   cornice: la hairline sta in alto e a sinistra anche nei messaggi tuoi,
+   perché quella è la regola del progetto (§6) e non si ribalta. */
+.msg {
+  max-width: 86%;
+}
+.msg--mio {
+  align-self: flex-end;
+}
+
+.msg__who {
+  margin: 0 0 var(--space-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.msg--mio .msg__who {
+  text-align: right;
+}
+
+.msg__text {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: linear-gradient(to right, rgba(14, 51, 37, 0.55) 0%, rgba(11, 36, 23, 0.22) 54%, rgba(5, 18, 12, 0) 100%);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cenere);
+}
+/* i tuoi: riga più accesa e campitura verde, la stessa di .addnote__trigger */
+.msg--mio .msg__text {
+  border-color: var(--line-strong);
+  background: linear-gradient(
+    to right,
+    rgba(79, 201, 138, 0.18) 0%,
+    rgba(46, 156, 102, 0.08) 52%,
+    rgba(5, 18, 12, 0) 100%
+  );
+  color: var(--text);
+}
+
+.chat__composer {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.chat__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--space-8);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(to right, rgba(79, 201, 138, 0.1) 0%, rgba(5, 18, 12, 0) 90%);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  transition: border-color 160ms ease;
+}
+.chat__input::placeholder {
+  color: var(--text-faint);
+}
+.chat__input:hover,
+.chat__input:focus {
+  border-color: var(--menta);
+}
+
+.chat__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: none;
+  color: var(--menta);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.chat__send:hover {
+  border-color: var(--menta);
+  color: var(--text);
+}
+
+
+/* ==========================================================================
+   Aggiunte della versione React (non nell'originale)
+   ========================================================================== */
+
+/* i messaggi pronti, sopra al campo: hairline come .chat__input */
+.chat__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4) var(--space-6) 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.chat__chip {
+  min-height: var(--space-7);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--body);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.chat__chip:hover:not(:disabled) {
+  border-color: var(--menta);
+  color: var(--text);
+}
+.chat__chips + .chat__composer {
+  border-top: 0;
+}
+.chat__chip:disabled,
+.chat__send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* una risposta che non è arrivata (rete, limite di Gemini) */
+.msg--errore .msg__text {
+  color: var(--text-muted);
+  font-style: italic;
+}

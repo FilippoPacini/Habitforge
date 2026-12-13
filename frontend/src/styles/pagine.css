@@ -1,0 +1,30 @@
+/* Estratto da habitforge/css/style.css (righe 779-805).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   LE QUATTRO PAGINE — per ora solo la testata
+   =========================================================== */
+
+/* il contenuto delle quattro pagine si allinea al riquadro della testata */
+.page-main {
+  max-width: var(--shell);
+  margin: 24px auto 0;
+  min-height: 48vh;
+}
+
+/* sotto i 700px il riquadro non deve tagliare il contenuto: altezza libera,
+   margine laterale e titolo più piccolo */
+@media (max-width: 700px) {
+  .band--page {
+    min-height: var(--band-page-sm);
+    margin-inline: 16px;
+    padding-bottom: var(--space-5);
+  }
+  .band--page .band__inner {
+    padding: 24px 20px 28px;
+  }
+  .band--page .pagehead__title {
+    font-size: 30px;
+  }
+}
+

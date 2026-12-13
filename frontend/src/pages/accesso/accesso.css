@@ -1,0 +1,56 @@
+/* La pagina di accesso: nuova nella versione React (l'app originale non
+   aveva l'autenticazione). Stessi token, campi e bottoni del resto dell'app. */
+
+.accesso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: min(100% - 32px, 440px);
+  margin-inline: auto;
+  padding-bottom: var(--space-8);
+}
+
+.accesso__intro {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.accesso__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.accesso__invia,
+.accesso__google {
+  justify-content: center;
+  width: 100%;
+}
+.accesso__invia:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.accesso__esito {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cenere);
+}
+.accesso__esito:empty {
+  display: none;
+}
+
+.accesso__altro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.accesso__oppure {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-faint);
+  text-align: center;
+}

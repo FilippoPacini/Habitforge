@@ -1,0 +1,149 @@
+/* Estratto da habitforge/css/style.css (righe 1-146).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   HabitForge — stili condivisi
+   Palette, caratteri e testata vengono dal design system HabitForge.
+   Un solo punto da toccare per la sfumatura: .band__glow
+   =========================================================== */
+
+:root {
+  /* i menù a tendina dei <select> li disegna il browser: così li disegna scuri */
+  color-scheme: dark;
+
+  /* --- colore (design system HabitForge) --- */
+  --bg: #05120c;
+  --surface: #0b2417;
+  --surface-raised: #0e3325;
+  --ink: #06120c;
+  --muschio: #176446;
+  --giada: #2e9c66;
+  --smeraldo: #4fc98a;
+  --occhiello: #6fd9a2; /* il verde degli occhielli (brand, eyebrow) */
+  --menta: #7be8af;
+  --bagliore: #bff5d8;
+  --cenere: #cfeddc;
+  --text: #ecfbf2;
+  --text-muted: #9cc7af;
+  --text-faint: #6e9a82;
+  --brace: #ff8a4c;
+  --line: #7be8af29;
+  --line-strong: #7be8af73;
+
+  /* --- la griglia della costanza (Abitudini). Le misure sono 5/3 di quelle
+         del mockup (14 + 4): casella 24 + spazio 6, quadrata. js/abitudini.js
+         ha le stesse due costanti (CELLA, GAP) per i conti della moneta. --- */
+  --hm-cella: 24px;
+  --hm-gap: 6px;
+  --hm-moneta: calc(var(--hm-cella) * 2); /* la moneta è due caselle */
+  --hm-legenda: 20px; /* i quadratini della legenda: 12px del mockup × 5/3 */
+  --hm-1: #123f2c; /* il primo verde della griglia, più scuro di --muschio */
+
+  /* --- l'oro: una delle due sole eccezioni alla palette verde (l'altra è il
+         rosso degli obiettivi da completare). Cambia il colore, non il
+         design. Lo usano la casella d'oro, la moneta e le card degli
+         obiettivi completati. --- */
+  --oro-1: #fff1b8;
+  --oro-2: #f2c14e;
+  --oro-3: #c9922e;
+  --oro-4: #8a5a12;
+  --oro-luce: #fff8dc;
+  --oro-bordo: #000000; /* il filo nero intorno all'oro */
+  --oro-gradiente: linear-gradient(135deg, var(--oro-1) 0%, var(--oro-2) 36%, var(--oro-3) 70%, var(--oro-4) 100%);
+  --oro-testo: #000000; /* la scritta nera sulle card d'oro degli obiettivi */
+
+  /* --- il rosso: l'altra eccezione, solo per gli obiettivi da completare.
+         Stessa grammatica del verde: la sfumatura parte forte a sinistra
+         (le opacità della campitura verde, 0.66 → 0.38 → 0.10 → 0) e si
+         spegne a destra su --bg trasparente. --- */
+  --rosso-forte: #aa1828; /* rgb(170, 24, 40) */
+  --rosso-acceso: #ff6b6b; /* l'hover delle hairline, il pieno della barretta */
+  --rosso-linea: #ff6b6b73; /* come --line-strong, ma rosso */
+  --rosso-traccia: #ff6b6b29; /* come --line: il fondo spento della barretta */
+  --rosso-sfumatura: linear-gradient(
+    to right,
+    rgba(170, 24, 40, 0.66) 0%,
+    rgba(170, 24, 40, 0.38) 44%,
+    rgba(170, 24, 40, 0.1) 74%,
+    rgba(5, 18, 12, 0) 100%
+  );
+
+  /* --- l'alone in fondo alla pagina: la base che hanno tutte e cinque.
+         Le quattro pagine interne ne aggiungono tre sopra (vedi GLI ALONI). --- */
+  --glow-base: radial-gradient(ellipse 130% 56% at 50% 122%, rgba(23, 100, 70, 0.2) 0%, rgba(5, 18, 12, 0) 72%);
+
+  /* --- caratteri --- */
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: Inter, "Segoe UI", system-ui, sans-serif;
+
+  /* --- misure --- */
+  --shell: 1240px;
+  --gutter: clamp(20px, 3.4vw, 48px);
+
+  /* altezza della striscia di testata nelle quattro pagine interne. La testata
+     è sticky, quindi è anche di quanto deve scendere un'ancora per non finirle
+     sotto (vedi #note-casuali). */
+  --band-page: 170px;
+  --band-page-sm: 150px;
+
+  /* altezza della fascia in home, e di quanto il blocco del logo le sale
+     sotto. Lo scuro sopra il marchio è la fascia più i 8px di padding di
+     .hero: il logo sale di un quarto, così quello scuro resta 3/4 di prima
+     (156px -> 117px). Cambiando --band-home il rapporto regge da solo. */
+  --band-home: 148px;
+  --hero-lift: calc((var(--band-home) + 8px) / 4);
+
+  /* --- spaziatura: una sola scala, a passi di 4px.
+         Ogni margine della pagina Diario esce da qui, niente valori sciolti. --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 44px;
+  --space-9: 64px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* fuori dalla scala numerata: lo stacco fra due sezioni distanti.
+     Ha un nome e non un numero, cosi la scala --space-* resta crescente. */
+  --space-gap: 100px;
+
+  /* rientranza del contenuto: la stessa della testata (.band--page .band__inner) */
+  --inset: var(--space-8); /* 44px, desktop */
+  --inset-sm: var(--space-5); /* 20px, il padding della testata sotto i 700px */
+  --edge-sm: var(--space-4); /* 16px, il margine della testata sotto i 700px */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  /* alone molto tenue in fondo alla pagina: evita il vuoto piatto */
+  background-image: var(--glow-base);
+  background-repeat: no-repeat;
+  font-family: var(--body);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* colonna di contenuto */
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+

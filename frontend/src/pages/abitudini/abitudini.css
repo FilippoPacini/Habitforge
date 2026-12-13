@@ -1,0 +1,206 @@
+/* Estratto da habitforge/css/style.css (righe 1954-2154).
+   Il resto (didascalia, legenda, responsive, «Le mie abitudini») sta in
+   abitudini-dettaglio.css, che nella cascata viene dopo l'oro e la moneta. */
+
+/* ===========================================================
+   PAGINA ABITUDINI — la griglia della costanza (js/abitudini.js)
+
+   Dal mockup "abitudini-riferimento", rifatta con i token e ingrandita di
+   5/3: casella 24 + spazio 6. La casella è quadrata perché larghezza e
+   altezza escono dallo stesso token. Settimane in colonna, da lunedì a
+   domenica; le caselle fuori dal periodo (o nel futuro) non si vedono ma
+   tengono il posto.
+   =========================================================== */
+
+.abitudini {
+  padding-inline: var(--inset);
+  padding-bottom: var(--space-10);
+}
+
+/* --- il periodo: occhiello, date, e i due bottoni a destra --- */
+
+.costanza__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-7);
+  margin: 0 0 var(--space-6);
+}
+
+.costanza__periodo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.costanza__label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.costanza__date {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.costanza__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* i bottoni del periodo: la forma di .addnote__trigger in piccolo */
+.hf-period {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(to right, rgba(79, 201, 138, 0.14) 0%, rgba(5, 18, 12, 0) 100%);
+  color: var(--cenere);
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.hf-period:hover {
+  border-color: var(--menta);
+  color: var(--text);
+}
+.hf-period:disabled {
+  cursor: default;
+  color: var(--text-faint);
+  border-color: var(--line);
+  background: none;
+}
+
+/* --- la cornice: aperta a destra, verde a 135° che si spegne --- */
+
+.costanza__figure {
+  margin: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(
+    135deg,
+    rgba(23, 100, 70, 0.3) 0%,
+    rgba(23, 100, 70, 0.08) 42%,
+    rgba(5, 18, 12, 0) 78%
+  );
+}
+
+/* scorre in orizzontale lei, non la pagina. Il padding in alto è lo spazio
+   in cui sale la moneta (se no la taglierebbe lo scorrimento). */
+.heatmap {
+  overflow-x: auto;
+  padding: var(--space-9) var(--space-6) var(--space-7);
+}
+
+.heatmap__wrap {
+  display: flex;
+  gap: var(--space-3);
+  width: max-content;
+}
+
+/* Lun / Mer / Ven, alte quanto una casella; scendono di quanto è alta la
+   riga dei mesi più il suo stacco */
+.heatmap__days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hm-gap);
+  padding-top: calc(14px + var(--space-2));
+}
+.heatmap__day {
+  display: flex;
+  align-items: center;
+  width: 30px;
+  height: var(--hm-cella);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.heatmap__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heatmap__months {
+  display: flex;
+  gap: var(--hm-gap);
+  height: 14px;
+}
+.heatmap__month {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--hm-cella);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* position: relative perché la moneta e le onde si posizionano qui dentro */
+.heatmap__grid {
+  position: relative;
+  display: flex;
+  gap: var(--hm-gap);
+}
+.heatmap__week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hm-gap);
+}
+
+/* --- le caselle: verde che cresce con il rapporto fatte / previste --- */
+
+.hm-cell {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--hm-cella);
+  height: var(--hm-cella);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lv-out {
+  visibility: hidden;
+}
+.lv-none {
+  border: 1px solid rgba(123, 232, 175, 0.12);
+}
+.lv-0 {
+  background: rgba(123, 232, 175, 0.07);
+}
+.lv-1 {
+  background: var(--hm-1);
+}
+.lv-2 {
+  background: var(--muschio);
+}
+.lv-3 {
+  background: var(--giada);
+}
+.lv-4 {
+  background: var(--smeraldo);
+}
+.heatmap .hm-cell[data-giorno]:hover {
+  box-shadow: inset 0 0 0 1px var(--bagliore);
+}
+
+

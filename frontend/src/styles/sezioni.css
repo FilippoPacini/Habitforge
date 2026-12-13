@@ -1,0 +1,57 @@
+/* Estratto da habitforge/css/style.css (righe 922-975).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   PAGINA DIARIO — il <main>
+
+   L'ASSE. È quello della testata e non cambia mai. .band--page tiene
+   la colonna da var(--shell) e il suo .band__inner la rientra di 44px:
+   qui .page-main dà la stessa colonna e .diary ripete la stessa
+   rientranza con --inset. Sotto i 700px la testata diventa 16px di
+   margine più 20px di padding, e il main li ripete uguali.
+
+   IL PESO. Rigido in alto e a sinistra, dissolto verso destra e verso
+   il basso: nessun contenitore è chiuso da un bordo. Ognuno ha una
+   hairline solo in alto e a sinistra, e uno sfondo appena accennato
+   che svanisce verso destra e verso il basso finché si confonde con
+   la pagina. Niente ombre, tranne i due pannelli che devono staccarsi
+   dal resto: il menù e il modale.
+
+   LE MISURE. Tutte dalla scala --space-* dichiarata in cima al file.
+   I corpi di testo riusano quelli già presenti nel progetto:
+   11px occhiello, 13/14px secondario, 15/16px corrente.
+   =========================================================== */
+
+html {
+  scroll-behavior: smooth;
+} /* l'ancora scorre invece di saltare */
+
+.diary {
+  padding-inline: var(--inset);
+  padding-bottom: var(--space-10); /* spazio sotto l'ultima nota per l'ancora fissa */
+}
+
+.diary__section + .diary__section {
+  margin-top: var(--space-9);
+}
+
+/* Piu' aria prima delle note casuali: lo spazio che prima facevano i <br>.
+   Qui serve ~ e non +: fra le due sezioni, nel DOM, c'e' il div .jump, e il
+   fratello ADIACENTE non e' piu' la sezione. Con + la regola non si applicava
+   affatto e le note finivano attaccate all'ultima riga di schede. */
+.diary__section ~ .diary__section--spaced {
+  margin-top: var(--space-gap);
+}
+
+.diary__heading {
+  position: relative; /* ci si appoggia la cornice */
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+

@@ -1,0 +1,69 @@
+/* Estratto da habitforge/css/style.css (righe 147-212).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   GLI ALONI DELLE QUATTRO PAGINE
+
+   La home la sua luce ce l'ha: quella dietro al marchio (.hero) più le due
+   campiture della fascia (.band__glow). Le quattro pagine interne avevano
+   solo la fascia e poi il buio. Qui ognuna si prende tre aloni suoi.
+
+   Tre regole, perché non diventino carta da parati:
+   1. stanno in punti orizzontali diversi fra loro (sinistra, centro, destra)
+      e a quote verticali diverse, così non si sovrappongono;
+   2. cambiano da pagina a pagina: aprendone due di fila non devono sembrare
+      la stessa schermata con il titolo cambiato;
+   3. sono tenui davvero (opacità fra 0.12 e 0.22). Devono farsi sentire,
+      non vedere: se te ne accorgi, sono troppo forti.
+
+   La grammatica è quella di sempre: ellissi molto larghe, muschio o giada a
+   bassa opacità, che finiscono su rgba(5, 18, 12, 0) e mai su transparent.
+
+   --glow-base resta ultimo in ogni elenco: è la base comune, quella della
+   home, e sta sotto a tutti gli altri.
+   =========================================================== */
+
+/* sinistra alta · destra a metà · centro in basso */
+.page--obiettivi {
+  background-image:
+    radial-gradient(ellipse 52% 30% at 12% 22%, rgba(23, 100, 70, 0.22) 0%, rgba(5, 18, 12, 0) 70%),
+    radial-gradient(ellipse 44% 26% at 82% 48%, rgba(46, 156, 102, 0.14) 0%, rgba(5, 18, 12, 0) 72%),
+    radial-gradient(ellipse 58% 28% at 46% 80%, rgba(23, 100, 70, 0.16) 0%, rgba(5, 18, 12, 0) 74%), var(--glow-base);
+}
+
+/* destra alta · sinistra a metà · centro-destra in basso */
+.page--abitudini {
+  background-image:
+    radial-gradient(ellipse 48% 28% at 86% 20%, rgba(23, 100, 70, 0.2) 0%, rgba(5, 18, 12, 0) 70%),
+    radial-gradient(ellipse 54% 30% at 22% 54%, rgba(23, 100, 70, 0.17) 0%, rgba(5, 18, 12, 0) 73%),
+    radial-gradient(ellipse 40% 24% at 64% 84%, rgba(46, 156, 102, 0.13) 0%, rgba(5, 18, 12, 0) 72%), var(--glow-base);
+}
+
+/* centro in alto · sinistra bassa · destra in fondo */
+.page--coach {
+  background-image:
+    radial-gradient(ellipse 56% 26% at 50% 18%, rgba(23, 100, 70, 0.19) 0%, rgba(5, 18, 12, 0) 71%),
+    radial-gradient(ellipse 42% 30% at 14% 62%, rgba(46, 156, 102, 0.15) 0%, rgba(5, 18, 12, 0) 73%),
+    radial-gradient(ellipse 50% 26% at 88% 86%, rgba(23, 100, 70, 0.18) 0%, rgba(5, 18, 12, 0) 72%), var(--glow-base);
+}
+
+/* centro-sinistra in alto · estrema destra a metà · estrema sinistra in basso */
+.page--diario {
+  background-image:
+    radial-gradient(ellipse 46% 24% at 30% 26%, rgba(23, 100, 70, 0.18) 0%, rgba(5, 18, 12, 0) 70%),
+    radial-gradient(ellipse 38% 28% at 92% 44%, rgba(46, 156, 102, 0.12) 0%, rgba(5, 18, 12, 0) 74%),
+    radial-gradient(ellipse 52% 26% at 8% 78%, rgba(23, 100, 70, 0.16) 0%, rgba(5, 18, 12, 0) 72%), var(--glow-base);
+}
+/* la pagina Meme: tre punti che nessun'altra pagina usa (66 / 40 / 26) */
+.page--meme {
+  background-image:
+    radial-gradient(ellipse 40% 26% at 66% 20%, rgba(46, 156, 102, 0.14) 0%, rgba(5, 18, 12, 0) 72%),
+    radial-gradient(ellipse 44% 24% at 40% 52%, rgba(23, 100, 70, 0.16) 0%, rgba(5, 18, 12, 0) 70%),
+    radial-gradient(ellipse 50% 28% at 26% 84%, rgba(23, 100, 70, 0.14) 0%, rgba(5, 18, 12, 0) 72%), var(--glow-base);
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--menta);
+  outline-offset: 3px;
+}
+

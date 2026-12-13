@@ -1,0 +1,31 @@
+/* Tutti i fogli di stile, nell'ORDINE dello style.css originale.
+   L'ordine conta: a parità di specificità vince la regola che viene dopo
+   (la cascata). I file stanno vicino a chi li usa (pagine, animazioni,
+   componenti), ma si caricano tutti da qui, una volta sola. */
+
+@import "./token.css";
+@import "./aloni.css";
+@import "./testata.css";
+@import "../pages/home/home.css";
+@import "./base-ui.css";
+@import "../components/riusabili/TaskOggi/taskOggi.css";
+@import "./pagine.css";
+@import "../animations/galassia.css";
+@import "./sezioni.css";
+@import "./menu.css";
+@import "../pages/diario/diario.css";
+@import "./filtri.css";
+@import "../animations/cornice.css";
+@import "./modale.css";
+@import "../pages/coach/coach.css";
+@import "../pages/abitudini/abitudini.css";
+@import "../animations/oro.css";
+@import "../animations/moneta.css";
+@import "../pages/abitudini/abitudini-dettaglio.css";
+@import "./campi.css";
+@import "../pages/obiettivi/obiettivi.css";
+
+/* nuovi della versione React */
+@import "../components/layout/profilo.css";
+@import "../pages/accesso/accesso.css";
+@import "./app.css";

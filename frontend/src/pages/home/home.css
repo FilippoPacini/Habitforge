@@ -1,0 +1,133 @@
+/* Estratto da habitforge/css/style.css (righe 495-592, 604-634).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   LA SCHERMATA PRINCIPALE
+   =========================================================== */
+
+.hero {
+  /* il marchio e la sua sfumatura salgono insieme: sale il blocco intero */
+  margin-top: calc(var(--hero-lift) * -1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px var(--gutter) 96px;
+  background: radial-gradient(
+    ellipse 70% 52% at 50% 36%,
+    rgba(46, 156, 102, 0.34) 0%,
+    rgba(23, 100, 70, 0.14) 46%,
+    rgba(5, 18, 12, 0) 76%
+  );
+}
+
+.hero__mark {
+  width: clamp(280px, 34vw, 430px);
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+  flex: 0 0 auto;
+  overflow: visible; /* l'onda d'urto e il respiro dell'alone escono dal riquadro */
+  cursor: pointer; /* cliccando il logo parte il colpo */
+}
+
+.hero__eyebrow {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--occhiello);
+}
+
+.hero__title {
+  margin: 18px 0 0;
+  max-width: 20ch;
+  font-family: var(--display);
+  font-size: clamp(36px, 4.6vw, 62px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+/* Fra un elemento sostituito (l'SVG) e il testo che segue il browser può
+   mandare a capo: senza questo, al restringersi del titolo la F resterebbe
+   da sola su una riga e "orgiati." sulla successiva. */
+.hero__word {
+  white-space: nowrap;
+}
+
+/* La F del marchio al posto della F del carattere.
+
+   La lettera è più grande delle maiuscole del titolo e sfora da tutte e due
+   le parti: in alto il braccio passa sopra la "o", in basso il gambo scende
+   sotto la linea di scrittura. Il viewBox è 96×185 e la linea di scrittura
+   cade a y=175, quindi delle 185 unità **35 stanno sotto il rigo**: è tutta
+   qui la regola, e i due numeri del `calc()` sono quelli.
+
+   Le quote, misurate nel carattere e non a occhio (Space Grotesk 700):
+     maiuscole 0.703em · cima della "o" 0.516em · centro della "o" 0.258em ·
+     discendente della "g" 0.203em.
+   Con --f-box a 1.07em un'unità vale 1.07/185 em, quindi:
+     · il gambo finisce 0.202em sotto il rigo, cioè alla quota della "g";
+     · il bordo basso del braccio sta a 0.636em, cioè 0.12em sopra la "o"
+       (prima erano 0.5156em contro 0.5156em: si toccavano, ed era il problema);
+     · il braccio arriva a 0.868em, sporgendo sopra le maiuscole;
+     · il trattino di mezzo (y=110..150) ha il centro a 0.260em, cioè sul
+       centro della "o": è lì che sta, e non "a occhio più in basso".
+   I tre tratti sono tutti spessi 40 unità (0.231em): nel monogramma l'asta era
+   28 contro le 40 del braccio alto e sembrava magra, qui la lettera ha un peso
+   solo. Il riquadro è 96 largo invece di 90, per non far stringere la lettera
+   addosso alla "o" quando l'asta è ingrassata.
+   Chi cambia --f-box cambia tutto in proporzione: non c'è altro da ritoccare.
+
+   `overflow: visible` lascia uscire il braccio, che è più lungo del riquadro:
+   passa sopra la "o" senza spostarla. Il riquadro resta largo quanto la sola
+   lettera, e la spalla destra la mettiamo noi — in em, perché il titolo è in
+   `clamp()` e in px si scollerebbe alle misure grandi. */
+.hero__f {
+  --f-box: 1.07em;
+  display: inline-block;
+  height: var(--f-box);
+  width: auto;
+  margin-right: 0.045em;
+  overflow: visible;
+  vertical-align: calc(var(--f-box) * -35 / 185);
+  fill: var(--smeraldo);
+}
+
+
+
+/* Le tre azioni della home, dallo schizzo: due affiancate, sotto una larga
+   quanto le due. È una griglia a due colonne: la tendina dei task di oggi e
+   il bottone del coach prendono tutta la riga. La tendina sta fra le due
+   righe ed è in flusso, quindi aprendola il bottone del coach scende.
+   (La frase sotto il titolo, .hero__sub, è stata tolta: i bottoni vengono
+   subito dopo il titolo, e il margine sopra è cresciuto di conseguenza.) */
+.hero__actions {
+  margin-top: var(--space-8);
+  width: min(100%, 640px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.hero__actions .btn {
+  justify-content: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+.hero__wide,
+.hero__actions .oggi__panel {
+  grid-column: 1 / -1;
+}
+
+/* sotto i 700px le due azioni affiancate vanno una sotto l'altra */
+@media (max-width: 700px) {
+  .hero__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

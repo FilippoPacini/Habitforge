@@ -1,0 +1,89 @@
+/* Estratto da habitforge/css/style.css (righe 976-1061).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* --- 2. "+ Aggiungi una nota" -------------------------------------------
+   Sta in cima, cioè nella zona rigida: può permettersi la hairline forte
+   e la campitura verde. Che però si spegne verso destra, come tutto. */
+
+.addnote {
+  position: relative;
+}
+
+.addnote__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--space-9);
+  padding: var(--space-5) var(--space-6);
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(
+    to right,
+    rgba(79, 201, 138, 0.2) 0%,
+    rgba(46, 156, 102, 0.09) 38%,
+    rgba(5, 18, 12, 0) 92%
+  );
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.addnote__trigger:hover {
+  border-color: var(--menta);
+  background: linear-gradient(
+    to right,
+    rgba(79, 201, 138, 0.3) 0%,
+    rgba(46, 156, 102, 0.13) 38%,
+    rgba(5, 18, 12, 0) 92%
+  );
+}
+.addnote__plus {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--menta);
+}
+
+/* l'unico pannello a comparsa rimasto nel progetto: fondo rialzato,
+   hairline tutt'intorno e un'ombra, perché deve staccarsi dalla pagina */
+.addnote__menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  padding: var(--space-2);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 48px rgba(3, 10, 7, 0.6);
+}
+.addnote__menu[hidden] {
+  display: none;
+}
+
+.addnote__item {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-8);
+  padding-inline: var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.addnote__item:hover {
+  background: rgba(123, 232, 175, 0.1);
+}
+

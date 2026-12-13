@@ -1,0 +1,157 @@
+/* Estratto da habitforge/css/style.css (righe 2667-2820).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* --- il popup «Crea abitudine»: il modale del Diario, più piccolo ------- */
+
+.modal__panel--form {
+  width: min(560px, 100%);
+  height: auto;
+}
+
+.campi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* l'etichetta è il blocco occhiello di sempre (§4) */
+.campo__label {
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+/* la <legend> non sta nel gap del flex: lo stacco glielo si dà a mano */
+.campo--giorni .campo__label {
+  margin-bottom: var(--space-2);
+}
+
+/* i campi hanno la forma di .filter__select: hairline in alto e a
+   sinistra, campitura verde che si spegne */
+.campo__input {
+  min-height: var(--space-8);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(
+    to right,
+    rgba(79, 201, 138, 0.16) 0%,
+    rgba(46, 156, 102, 0.07) 46%,
+    rgba(5, 18, 12, 0) 100%
+  );
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  transition: border-color 160ms ease;
+}
+.campo__input:hover,
+.campo__input[aria-invalid="true"] {
+  border-color: var(--menta);
+}
+.campo__input--data {
+  align-self: flex-start;
+  min-width: 15ch;
+}
+
+.campo__field {
+  display: flex;
+}
+.campo__select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* l'errore resta nella palette: niente rosso (il rosso è degli obiettivi
+   da completare) e niente brace, che è tenuta per una cosa sola (§2) */
+.campo__errore {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.campo__errore::before {
+  content: "— ";
+  color: var(--menta);
+}
+
+.giorni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.giorni__voce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+  font-size: 15px;
+  color: var(--cenere);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.giorni__voce:hover {
+  color: var(--text);
+}
+.giorni__voce input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--smeraldo);
+  cursor: pointer;
+}
+
+.campi__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+.campi__azioni .btn {
+  font-family: var(--body);
+  border-radius: 0;
+  cursor: pointer;
+}
+.campi__azioni .btn--solid {
+  border: 0;
+}
+.campi__annulla {
+  background: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+@media (max-width: 1000px) {
+  .mie-abitudini__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .abitudini__azioni {
+    width: 100%;
+  }
+  .mie-abitudini__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* il modale del Diario qui diventa alto 86vh: il form resta della sua
+     altezza */
+  .modal__panel--form {
+    height: auto;
+  }
+}
+

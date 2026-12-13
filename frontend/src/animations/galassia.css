@@ -1,0 +1,119 @@
+/* Estratto da habitforge/css/style.css (righe 806-921).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* ===========================================================
+   ANIMAZIONE DEL LOGO
+   L'arco si disegna al caricamento, l'alone respira, le scintille
+   orbitano; al colpo (al caricamento e al click sul logo) partono
+   le onde d'urto e il marchio rincula. Lo fa js/logo.js mettendo
+   la classe .is-striking sull'svg.
+   =========================================================== */
+
+/* L'arco della serie si disegna al caricamento. */
+.galaxy__streak {
+  stroke-dashoffset: 1016;
+  animation: hf-draw 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s forwards;
+}
+@keyframes hf-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Respiro lentissimo dell'alone. */
+.galaxy__halo {
+  transform-box: view-box;
+  transform-origin: 600px 600px;
+  animation: hf-breathe 9s ease-in-out infinite;
+}
+@keyframes hf-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+/* Le scintille girano piano attorno al disco. */
+.galaxy__sparks {
+  transform-box: view-box;
+  transform-origin: 600px 600px;
+  animation: hf-orbit 150s linear infinite;
+}
+@keyframes hf-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Il marchio rincula appena quando batti.
+   origin 0 0 + view-box = il transform CSS ha le stesse coordinate
+   dell'attributo transform nell'HTML, altrimenti il marchio schizza via. */
+.galaxy__mark {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+/* Il colpo: tre onde d'urto scaglionate. */
+.shock {
+  transform-box: view-box;
+  transform-origin: 600px 600px;
+  opacity: 0;
+}
+.hero__mark.is-striking .shock {
+  animation: hf-shock 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.hero__mark.is-striking .shock:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.hero__mark.is-striking .shock:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes hf-shock {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.9);
+  }
+}
+
+.hero__mark.is-striking .galaxy__mark {
+  animation: hf-recoil 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes hf-recoil {
+  0% {
+    transform: translate(600px, 600px) scale(1.5) translate(-100px, -100px);
+  }
+  22% {
+    transform: translate(600px, 586px) scale(1.5) translate(-100px, -100px);
+  }
+  100% {
+    transform: translate(600px, 600px) scale(1.5) translate(-100px, -100px);
+  }
+}
+
+/* Chi non vuole movimento non lo riceve. */
+@media (prefers-reduced-motion: reduce) {
+  .galaxy__streak {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .galaxy__halo,
+  .galaxy__sparks,
+  .hero__mark.is-striking .shock,
+  .hero__mark.is-striking .galaxy__mark {
+    animation: none;
+  }
+  .hero__mark {
+    cursor: default;
+  }
+}
+

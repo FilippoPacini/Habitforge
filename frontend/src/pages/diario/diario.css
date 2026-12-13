@@ -1,0 +1,183 @@
+/* Estratto da habitforge/css/style.css (righe 1062-1166, 1376-1422).
+   Stessi stili dell'app originale, divisi per cartella. */
+
+/* --- 3. Griglia dei blocchi note ----------------------------------------
+   repeat(3, 1fr) riempie da sinistra: con 5 schede la seconda riga lascia
+   il vuoto a destra, che è esattamente la regola della pagina. */
+
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-6);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--body);
+  text-align: left;
+  cursor: pointer;
+}
+.block:hover::before,
+.block:hover::after {
+  border-color: var(--menta);
+}
+
+.block__name {
+  padding-right: var(--space-5); /* lascia libero l'angolo della × */
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.block__preview {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.block__count {
+  margin-top: auto; /* il conteggio resta in fondo anche a schede disuguali */
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+/* La × di una scheda: sta fuori dal bottone, quindi si posiziona rispetto al
+   <li>. L'angolo in alto a destra è libero: la cornice non ha il lato destro. */
+.blocks > li {
+  position: relative;
+}
+.block__del {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: var(--space-6);
+  height: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.block__del:hover,
+.block__del:focus-visible {
+  color: var(--brace);
+}
+
+/* --- 4. Link di scorrimento ---------------------------------------------
+   Fisso in basso nel viewport e centrato nella pagina: left/right a 0 piu'
+   justify-content center evitano i conti con 100vw e la barra di scorrimento.
+   Sfuma quando "Note casuali" entra in campo: la classe la mette js/diario.js. */
+
+.jump {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--space-7);
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* la fascia non ruba i click alla pagina sotto */
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+.jump.is-hidden {
+  opacity: 0;
+  transform: translateY(var(--space-2));
+}
+.jump.is-hidden .jump__link {
+  pointer-events: none;
+}
+
+.jump__link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-8);
+  padding-inline: var(--space-6);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-family: var(--body);
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.jump__link:hover {
+  color: var(--menta);
+  border-color: var(--line-strong);
+}
+
+/* --- 5. Note casuali ----------------------------------------------------- */
+
+/* la testata è sticky, quindi può coprire il titolo: l'ancora scende di
+   quanto è alta la testata, più un respiro */
+#note-casuali {
+  scroll-margin-top: calc(var(--band-page) + var(--space-6));
+}
+
+
+/* --- Note richiudibili ---------------------------------------------------
+   Una nota più alta di tre righe si presenta chiusa, con la freccetta sotto
+   per aprirla. Vale per le note casuali della pagina e per quelle dentro al
+   modale: sono gli stessi .note, costruiti da renderNode().
+
+   Tre righe sono tre righe rese, a qualunque larghezza: il clamp conta le
+   righe che il browser ha davvero disegnato, non i caratteri.
+
+   Le classi le mette js/diario.js, che la nota la deve misurare dopo averla
+   resa: .is-foldable = c'è qualcosa da aprire, .is-folded = ora è chiusa. */
+
+.note.is-folded .note__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* la freccetta parte dall'asse del testo: il resto dei 44px è solo
+   superficie da cliccare, che si allunga a destra */
+.note__fold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: var(--space-8);
+  min-height: var(--space-8);
+  margin-top: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.note__fold:hover {
+  color: var(--menta);
+}
+
+.note__chev {
+  transition: transform 160ms ease;
+}
+/* aperta: la freccia si gira */
+.note:not(.is-folded) .note__chev {
+  transform: rotate(180deg);
+}
+

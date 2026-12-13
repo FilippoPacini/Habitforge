@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// Le Security Rules di HabitForge.
+// Ogni utente legge e scrive SOLO sotto users/{il suo uid}: è l'unico owner
+// dei propri documenti, tutto il resto è chiuso. In più si controlla la forma
+// dei documenti che si scrivono: il client non è fidato, il database sì.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function proprietario(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function testo(valore, min, max) {
+      return valore is string && valore.size() >= min && valore.size() <= max;
+    }
+
+    // "AAAA-MM-GG"
+    function data(valore) {
+      return valore is string && valore.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function idOppureNull(valore) {
+      return valore == null || testo(valore, 1, 64);
+    }
+
+    function abitudine(d) {
+      return d.keys().hasOnly(['nome', 'giorni', 'inizio', 'inPausa'])
+        && testo(d.nome, 1, 80)
+        && d.giorni is list && d.giorni.size() >= 1 && d.giorni.size() <= 7
+        && data(d.inizio)
+        && d.inPausa is bool;
+    }
+
+    function obiettivo(d) {
+      return d.keys().hasOnly(['nome', 'nota', 'target', 'fatti', 'sotto', 'completatoIl', 'creatoIl'])
+        && testo(d.nome, 1, 120)
+        && testo(d.nota, 0, 500)
+        && (d.target == null || (d.target is int && d.target >= 1))
+        && d.fatti is int && d.fatti >= 0
+        && d.sotto is list && d.sotto.size() <= 50
+        && (d.completatoIl == null || data(d.completatoIl))
+        && data(d.creatoIl);
+    }
+
+    function blocco(d) {
+      return d.keys().hasOnly(['titolo', 'descrizione', 'genitore'])
+        && testo(d.titolo, 1, 80)
+        && testo(d.descrizione, 0, 200)
+        && idOppureNull(d.genitore);
+    }
+
+    function nota(d) {
+      return d.keys().hasOnly(['testo', 'data', 'blocco'])
+        && testo(d.testo, 1, 5000)
+        && data(d.data)
+        && idOppureNull(d.blocco);
+    }
+
+    match /users/{uid} {
+      // il profilo: nome ed email, scritti alla registrazione
+      allow read, write: if proprietario(uid);
+
+      match /abitudini/{id} {
+        allow read, delete: if proprietario(uid);
+        allow create, update: if proprietario(uid) && abitudine(request.resource.data);
+      }
+
+      // un documento per giorno: l'id è la data, dentro gli id delle abitudini fatte
+      match /completamenti/{giorno} {
+        allow read: if proprietario(uid);
+        allow write: if proprietario(uid) && data(giorno)
+          && request.resource.data.keys().hasOnly(['abitudini'])
+          && request.resource.data.abitudini is list;
+      }
+
+      match /obiettivi/{id} {
+        allow read, delete: if proprietario(uid);
+        allow create, update: if proprietario(uid) && obiettivo(request.resource.data);
+      }
+
+      match /blocchi/{id} {
+        allow read, delete: if proprietario(uid);
+        allow create, update: if proprietario(uid) && blocco(request.resource.data);
+      }
+
+      match /note/{id} {
+        allow read, delete: if proprietario(uid);
+        allow create, update: if proprietario(uid) && nota(request.resource.data);
+      }
+    }
+  }
+}

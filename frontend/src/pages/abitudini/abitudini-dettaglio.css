@@ -1,0 +1,307 @@
+/* Estratto da habitforge/css/style.css (righe 2391-2666).
+   Viene DOPO animations/oro.css e moneta.css (vedi styles/index.css). */
+
+/* --- sotto la griglia: il dettaglio del giorno e la legenda --- */
+
+.costanza__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-7);
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+.costanza__detail {
+  margin: 0;
+  min-height: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cenere);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+.legenda__voce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.hm-cell.legenda__swatch,
+.legenda__swatch {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--hm-legenda);
+  height: var(--hm-legenda);
+}
+.legenda__oro {
+  border: 1px solid var(--oro-bordo);
+  background: var(--oro-gradiente);
+}
+
+/* niente moneta, niente onde, niente scintille: l'oro resta, fermo */
+@media (prefers-reduced-motion: reduce) {
+  .gold,
+  .gold-new,
+  .gold .gold-face::after,
+  .gold .gold-star {
+    animation: none;
+  }
+  .coin,
+  .shock-sq {
+    display: none;
+  }
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* il poster non regge il 40% di una colonna stretta: passa sopra al testo,
+     a una misura sua, e resta sull'asse sinistro */
+  .coach__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .poster {
+    width: 100%;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* la testata qui è 16px di margine + 20px di padding: il main li ripete */
+  .diary,
+  .coach,
+  .abitudini,
+  .pagefoot {
+    margin-inline: var(--edge-sm);
+    padding-inline: var(--inset-sm);
+  }
+  .blocks,
+  .modal__body .blocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* i quattro link vanno a capo: meno aria fra le parole, e l'ancora scende
+     di quanto è alta la testata qui */
+  .navpages {
+    gap: 0 var(--space-4);
+  }
+  #note-casuali {
+    scroll-margin-top: calc(var(--band-page-sm) + var(--space-5));
+  }
+
+  .modal {
+    padding: var(--space-4);
+  }
+  .modal__panel {
+    width: 100%;
+    height: 86vh;
+  }
+  .modal__head,
+  .modal__body {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .jump {
+    transition: none;
+  }
+
+  .note__chev {
+    transition: none;
+  }
+
+  /* la cornice resta accesa, ma senza accendersi */
+  .block::before,
+  .block::after,
+  .note::before,
+  .note::after,
+  .chat::before,
+  .chat::after,
+  .abitudine::before,
+  .abitudine::after,
+  .diary__heading::before,
+  .diary__heading::after {
+    transform: none;
+    animation: none;
+  }
+}
+
+/* ===========================================================
+   ABITUDINI — le azioni in cima, «Le mie abitudini», «Crea abitudine»
+
+   Le due azioni sono larghe uguale e stanno sull'asse a sinistra, come
+   nello schizzo. Fra i due bottoni --space-4, sotto «Crea abitudine»
+   --space-9: è la graffa «più spazio» prima del PERIODO. La tendina di
+   oggi è .oggi__panel (sopra), in flusso fra i due bottoni.
+   =========================================================== */
+
+.abitudini__azioni {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  width: min(100%, 400px);
+  margin: 0 0 var(--space-9);
+}
+.abitudini__azioni .btn {
+  justify-content: center;
+  gap: var(--space-2);
+  text-align: center;
+  font-family: var(--body);
+  border-radius: 0;
+  cursor: pointer;
+}
+.abitudini__azioni .btn--solid {
+  border: 0;
+  transition: background 160ms ease;
+}
+
+/* --- «Le mie abitudini» ------------------------------------------------- */
+
+.mie-abitudini {
+  margin-top: var(--space-9);
+}
+
+/* i quattro filtri: testo e quadratino, acceso (menta) quello scelto.
+   Il «pallino» dello schizzo è un quadratino di 6px, come la spia della
+   chat: l'unica curva del progetto resta il cerchio del profilo (§6). */
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  margin: 0 0 var(--space-6);
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(5, 18, 12, 0);
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--body);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.filtro::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  background: currentColor; /* segue il colore del testo, e la sua transizione */
+}
+.filtro:hover {
+  color: var(--text);
+}
+.filtro[aria-pressed="true"] {
+  color: var(--menta);
+  border-bottom-color: var(--menta);
+}
+
+/* le schede: tre per riga come i blocchi del Diario, cornice aperta a
+   destra che si accende al render e al passaggio */
+.mie-abitudini__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mie-abitudini__lista[hidden] {
+  display: none;
+}
+
+.abitudine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+}
+.abitudine:hover::before,
+.abitudine:hover::after {
+  border-color: var(--menta);
+}
+
+.abitudine__stato {
+  margin: 0 0 var(--space-1);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.abitudine__nome {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+.abitudine__giorni,
+.abitudine__inizio {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.abitudine__sotto {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+
+/* ==========================================================================
+   Aggiunte della versione React: pausa/riprendi ed elimina sulla scheda.
+   Testo sottolineato, come i link discreti dell'app: non rubano la scena.
+   ========================================================================== */
+.abitudine__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+.abitudine__azione {
+  position: relative; /* sopra alla cornice ::before/::after */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--body);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.abitudine__azione:hover {
+  color: var(--text);
+}

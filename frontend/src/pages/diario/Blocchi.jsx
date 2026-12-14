@@ -25,6 +25,8 @@ export function Blocchi() {
         I tuoi blocchi note
       </h2>
       {radici.length ? (
+        // la stessa griglia del modale, con due props diverse: i blocchi in
+        // cima, e un clic che fa pila = [id]
         <GrigliaBlocchi elenco={radici} onApri={apriBlocco} />
       ) : (
         <p className="notes__empty">Ancora nessun blocco: creane uno da «Aggiungi una nota».</p>
@@ -42,6 +44,7 @@ function GrigliaBlocchi({ elenco, onApri }) {
   return (
     <ul className="blocks">
       {elenco.map((b) => {
+        // quante note ci sono dentro, sottoblocchi compresi (funzione ricorsiva)
         const quante = contaNote(blocchi, note, b.id);
         return (
           <li key={b.id}>
@@ -69,6 +72,8 @@ function Elimina({ blocco, quante }) {
   const avviso = quante ? ` Perdi anche ${etichettaConteggio(quante)}.` : "";
 
   function elimina() {
+    // cancella il blocco, i suoi sottoblocchi e tutte le loro note in una
+    // scrittura sola e atomica: il sottoalbero lo calcola logic/diario.js
     if (window.confirm(`Eliminare «${blocco.titolo}»? Non è reversibile.${avviso}`)) eliminaBlocco(blocco.id);
   }
 
@@ -102,6 +107,8 @@ export function ModaleBlocchi() {
       <div className="modal__body" key={corrente.id}>
         <section className="modal__group">
           <h3 className="modal__label">Note</h3>
+          {/* lo stesso elenco della pagina, con le note di questo blocco e un
+              testo diverso per il caso vuoto: tutto deciso da chi lo monta */}
           <ElencoNote
             note={noteDi(note, corrente.id)}
             vuoto="Nessuna nota in questo blocco."
@@ -111,6 +118,8 @@ export function ModaleBlocchi() {
         {sotto.length > 0 && (
           <section className="modal__group">
             <h3 className="modal__label">Blocchi dentro {corrente.titolo}</h3>
+            {/* stessa griglia, altre props: i figli, e un clic che fa
+                pila = [...pila, id] invece di ripartire da capo */}
             <GrigliaBlocchi elenco={sotto} onApri={entraNelBlocco} />
           </section>
         )}

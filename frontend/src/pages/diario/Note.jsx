@@ -24,6 +24,8 @@ const PERIODI = [
 export function NoteCasuali() {
   const { note } = useDiario();
   const [filtri, setFiltri] = useState({ ordine: "recenti", periodo: "tutto" });
+  // filtra e ordina: in = tutte le note + i due filtri + la data di oggi;
+  // out = solo le note casuali, nell'ordine scelto.
   // l'elenco NON è stato: si calcola a ogni render da note e filtri
   const elenco = noteCasuali(note, filtri, new Date());
   const cambia = (campo) => (valore) => setFiltri({ ...filtri, [campo]: valore });

@@ -1,5 +1,6 @@
 import { createContext, use } from "react";
 
+//interfaccia per Dare(diarioprovider) e chiedere dati del diariocontesto.
 export const DiarioContext = createContext(null);
 
 export function useDiario() {

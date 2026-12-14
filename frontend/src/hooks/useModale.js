@@ -7,6 +7,12 @@ const FOCUSABILI = 'a[href], button:not([disabled]), input:not([disabled]), sele
 // · Tab gira dentro al pannello;
 // · la pagina sotto non scorre (body.is-locked);
 // · alla chiusura il focus torna a chi aveva il focus prima.
+// useModale(aperto, onChiudi, primaDiChiudere) → il ref del pannello
+// in : se il popup è aperto; cosa fare quando si chiude; e una funzione
+//      facoltativa che può intercettare Esc (se restituisce true il popup
+//      resta aperto, perché c'era un menù da chiudere prima).
+// out: un ref da mettere sull'elemento del pannello: l'hook deve poterci
+//      cercare dentro gli elementi su cui far girare il Tab.
 export function useModale(aperto, onChiudi, primaDiChiudere) {
   const pannello = useRef(null);
   // useRef: valori che cambiano senza rifare il render

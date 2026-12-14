@@ -33,16 +33,21 @@ export function FormDiario() {
 
   function invia(e) {
     e.preventDefault();
+    // legge TUTTI i campi del form in un colpo solo, dal name di ognuno:
+    // { testo, blocco } per una nota, { titolo, descrizione, genitore, testo }
+    // per un blocco. Nessuno useState per il testo: il form non è controllato.
     const campi = Object.fromEntries(new FormData(e.currentTarget));
     const trovati = erroriDiario(tipo, campi);
     setErrori(trovati);
     if (haErrori(trovati)) return;
     if (tipo === "blocco") {
-      // l'id del blocco nuovo si conosce subito (lo genera il client): la
-      // prima nota ci si aggancia senza aspettare il server
+      // salva il blocco nella collezione blocchi dell'utente e restituisce
+      // subito il suo id — l'id del blocco nuovo si conosce prima del server
+      // (lo genera il client), così la prima nota ci si aggancia al volo
       const id = creaBlocco(campi);
       if (campi.testo?.trim()) creaNota(campi.testo, id);
     } else {
+      // salva la nota: testo e id del blocco in cui va, null = nota casuale
       creaNota(campi.testo, tipo === "nota" ? campi.blocco : null);
     }
     onChiudi();
@@ -62,6 +67,9 @@ export function FormDiario() {
   );
 
   return (
+    // il popup riusabile: `aperto` è sempre vero (questo componente esiste solo
+    // quando deve comparire), onChiudi è la stessa chiudiForm dei bottoni,
+    // idTitolo collega l'h2 al dialog per i lettori di schermo
     <Modale aperto onChiudi={onChiudi} titolo={TITOLI[tipo]} idTitolo="diario-form-titolo">
       <form className="modal__body campi" noValidate onSubmit={invia}>
         {tipo === "nota" && sceltaBlocco("blocco", "Blocco note", false)}

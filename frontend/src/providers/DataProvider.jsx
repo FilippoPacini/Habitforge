@@ -56,6 +56,10 @@ export function DataProvider({ children }) {
     const comp = completamenti || {};
     const oggiK = () => chiave(new Date());
 
+    // controllaCompletati(obiettiviDopo, compDopo) → niente
+    // in : gli obiettivi e le spunte COME SARANNO dopo la modifica, non come
+    //      sono adesso: lo stato di React non è ancora cambiato quando questa
+    //      funzione gira, quindi chi la chiama le passa la versione aggiornata.
     // Dopo ogni azione che può far avanzare un obiettivo: chi è arrivato al
     // 100% prende la data di oggi, va fra i completati e arriva la notifica.
     function controllaCompletati(obiettiviDopo, compDopo) {
@@ -66,6 +70,11 @@ export function DataProvider({ children }) {
       }
     }
 
+    // modificaObiettivo(obiettivo, patch) → true se ha scritto, false se no
+    // in : l'obiettivo e la patch prodotta da una funzione di logic/obiettivi.js
+    //      (aggiungiParte, piuUno, impostaConto…), che può essere null.
+    // out: false quando la patch è null, cioè quando la modifica non era valida:
+    //      i componenti lo usano per sapere se mostrare un errore.
     function modificaObiettivo(obiettivo, patch) {
       if (!patch) return false;
       db.aggiornaObiettivo(uid, obiettivo.id, patch);
@@ -83,6 +92,9 @@ export function DataProvider({ children }) {
       completamenti: comp,
       appenaCompletato,
 
+      // spunta(idAbitudine, true/false) → niente
+      // Segna un'abitudine come fatta oggi. Scrive la spunta e poi ricontrolla
+      // gli obiettivi collegati, perché una spunta può completarne uno.
       spunta(idAbitudine, fatta) {
         const giorno = oggiK();
         const ids = new Set(comp[giorno] || []);
@@ -92,6 +104,9 @@ export function DataProvider({ children }) {
         controllaCompletati(listaObiettivi, { ...comp, [giorno]: [...ids] });
       },
 
+      // creaAbitudine(campi) → { id, ...dati } dell'abitudine creata
+      // Due scritture, non una: l'abitudine, e — se il form aveva un obiettivo
+      // collegato — un sotto-obiettivo nuovo dentro a quell'obiettivo.
       // campi: { nome, giorni, inizio, obiettivo, volte }
       creaAbitudine(campi) {
         const dati = nuovaAbitudine(campi, oggiK());
@@ -103,6 +118,8 @@ export function DataProvider({ children }) {
         return { id, ...dati };
       },
 
+      // eliminaAbitudine(id) → niente
+      // Prima mette al sicuro i sotto-obiettivi collegati, poi cancella.
       // Eliminare un'abitudine non cancella il lavoro fatto: i sotto-obiettivi
       // collegati diventano manuali e tengono il conto raggiunto.
       eliminaAbitudine(id) {
@@ -115,6 +132,9 @@ export function DataProvider({ children }) {
 
       pausaAbitudine: (id, inPausa) => db.impostaPausa(uid, id, inPausa),
 
+      // creaObiettivo(campi) → l'id del documento nuovo
+      // Può completarsi subito, se tutte le sue parti sono già a posto: per
+      // questo chiama controllaCompletati sul volo.
       creaObiettivo(campi) {
         const dati = nuovoObiettivo(campi, listaAbitudini, oggiK(), nuovoId);
         const id = db.creaObiettivo(uid, dati);

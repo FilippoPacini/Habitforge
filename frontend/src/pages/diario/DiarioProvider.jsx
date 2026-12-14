@@ -34,6 +34,8 @@ export function DiarioProvider({ children }) {
   // quando i dati e lo stato sono gli stessi di prima. Le dipendenze qui sotto
   // sono tutto quello che il valore usa: react-hooks/exhaustive-deps le
   // controlla, quindi aggiungendo un campo non si può dimenticare la sua.
+
+  //IMPACCHETTA TUTTO DENTRO VALORE
   const valore = useMemo(() => {
     // null finché i dati non arrivano: allora la pagina mostra «Carico…»
     const listaBlocchi = blocchi || [];
@@ -46,6 +48,9 @@ export function DiarioProvider({ children }) {
 
       // il modale dei blocchi
       pila,
+      // Le quattro mosse della navigazione. Prendono un id (o un indice) e
+      // non restituiscono niente: riscrivono `pila`, e il modale si ridisegna
+      // da solo perché guarda sempre l'ultimo elemento.
       apriBlocco: (id) => setPila([id]),
       entraNelBlocco: (id) => setPila([...pila, id]),
       tornaAlLivello: (i) => setPila(pila.slice(0, i + 1)), //tengo elementi dall'indice zero all'indice i compreso
@@ -58,6 +63,10 @@ export function DiarioProvider({ children }) {
 
       // scritture su Firestore (services/db.js). Non serve aggiornare nessuno
       // stato a mano: la nota nuova torna indietro da onSnapshot.
+      // creaNota(testo, idBlocco | null) → l'id della nota appena creata
+      // creaBlocco({ titolo, descrizione, genitore }) → l'id del blocco creato
+      // eliminaBlocco(id) → niente
+      // Nessuna delle tre aggiorna uno stato: il dato nuovo torna da onSnapshot.
       creaNota: (testo, blocco) =>
         db.creaNota(uid, { testo: testo.trim(), data: oggiChiave(), blocco: blocco || null }),
       creaBlocco: ({ titolo, descrizione, genitore }) =>

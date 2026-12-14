@@ -13,6 +13,8 @@ const GAP = 6; // = --hm-gap
 export const PASSO = CELLA + GAP;
 export const MONETA = CELLA * 2; // = --hm-moneta
 
+// livello(previste, fatte) → "none" | "0" | "1" | "2" | "3" | "4"
+// Quanto verde ha la casella: dal rapporto fra fatte e previste.
 function livello(previste, fatte) {
   if (previste === 0) return "none";
   const q = fatte / previste;
@@ -23,6 +25,12 @@ function livello(previste, fatte) {
   return "4";
 }
 
+// griglia(oggi, offset, { abitudini, completamenti, obiettivi })
+//   → { inizio, fine, etichetta, settimane: [{ mese, giorni: [...] }] }
+// in : la data di oggi, quale finestra di sei mesi, e i tre insiemi di dati.
+// out: la struttura già pronta da disegnare: una colonna per settimana, sette
+//      caselle per colonna, ognuna con livello, oro, previste e fatte.
+//      Il componente Costanza non calcola niente: cicla e basta.
 // oggi: Date; offset: 0 = i sei mesi che finiscono oggi, 1 = i sei prima…
 export function griglia(oggi, offset, { abitudini, completamenti, obiettivi }) {
   const today = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
@@ -77,6 +85,8 @@ export function griglia(oggi, offset, { abitudini, completamenti, obiettivi }) {
   return { inizio: kInizio, fine: kFine, etichetta: `${dataBreve(inizio)} – ${dataBreve(fine)}`, settimane };
 }
 
+// dettaglio(giorno) → "14 dicembre 2026 · 2 di 3 abitudini · Obiettivo raggiunto: …"
+// in : una delle caselle costruite da griglia().
 // La riga di dettaglio sotto la griglia.
 export function dettaglio(giorno) {
   const d = daChiave(giorno.data);
